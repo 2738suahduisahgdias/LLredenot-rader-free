@@ -8,8 +8,8 @@
 
 <a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-search.jpg">
-    <img src="docs/media/workbuddy-search.gif" alt="WorkBuddy 实录：输入杭州滨江周末放松，点击发送，查看任务号，再切到工作台等三篇作品出现" width="960">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-workbench.jpg">
+    <img src="docs/media/workbuddy-workbench.gif" alt="WorkBuddy 实录：输入杭州滨江周末放松，点击发送，沿着同一任务号在工作台看到三篇搜索结果" width="960">
   </picture>
 </a>
 
