@@ -2,22 +2,29 @@
 
 某RED书公域转私域 Agent。告诉它你经营什么门店、关注哪个品牌、这次想找谁，它就能围绕目标搜帖子、读取可见评论及楼中楼回复。让你的 AI 根据原话判断哪些人值得跟进，再把结果和原帖链接保存在本机。
 
-**[下载免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [观看视频演示](#视频演示) · [安装指南](安装指南.md) · [联系作者和了解专业版](#联系作者和了解专业版)
+**[下载免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [看操作案例](#视频演示) · [安装指南](安装指南.md) · [联系作者和了解专业版](#联系作者和了解专业版)
 
-## 复制到 WorkBuddy
+## 用你自己的 Agent
+
+**支持跨平台 Agent。** Chrome 插件负责读取小红书网页，你可以自己选择执行任务或分析结果的 AI。
+
+| 你使用的客户端 | 可以怎么用 |
+| --- | --- |
+| 能执行本机命令、读取本地文件的 Agent，例如桌面 WorkBuddy、Codex CLI、Kimi CLI | 直接在对话里给关键词、选作品、读评论。Agent 调用本机工作台，读回结果，再按你的目标分析。 |
+| 能接收文件或文本的 AI，例如豆包网页版、Kimi 网页版等 | 将工作台导出的 CSV 或 JSONL 交给它，或粘贴选中的评论，让它引用原话分析。 |
 
 ### 首次安装
 
-把下面整段发给桌面版 WorkBuddy。已经安装的电脑也可以用它检查连接。
+把下面整段发给能在这台电脑执行命令的 Agent。已经安装过的电脑也可以用它检查连接。
 
 ```text
 请帮我安装并启用「刘量RED获客Agent（免费版）」的 Skill（rednote-agent-workspace）。
 完整安装包：https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip
 
-先检查本机有没有社区工作台。有就复用原安装、数据和已配对的 Chrome 插件；首次安装就把完整包解压到长期使用的可写目录，按包内指南启动。把 rednote-agent-workspace 注册为 WorkBuddy 本地技能，确认技能目录中有 SKILL.md 和可调用的 xhs.py。已有安装时让它指向原安装的 xhs.py。请在「技能 → 已安装」确认技能已启用。需要我导入技能、加载 Chrome 插件或扫码时，告诉我具体点哪里。完成后给我工作台链接和连接状态，等我提供关键词再开始搜索。
+先检查本机有没有社区工作台。有就复用原安装、数据和已配对的 Chrome 插件；首次安装就把完整包解压到长期使用的可写目录，按包内指南启动。读取安装目录的 SKILL.md，确认能运行 xhs.py。若当前客户端支持注册本地 Skill，就把 rednote-agent-workspace 注册并指向本次安装；否则按 SKILL.md 调用本机命令。需要我导入技能、加载 Chrome 插件或扫码时，告诉我具体点哪里。完成后给我工作台链接和连接状态，等我提供关键词再开始搜索。
 ```
 
-首次导入自定义技能时，如果 WorkBuddy 提示需要手动操作，在「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」选择准备好的技能包。安装后在「已安装」中确认技能已启用。
+**WorkBuddy 用户**首次导入自定义技能时，如果客户端提示需要手动操作，在「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」选择准备好的技能包。安装后在「已安装」中确认技能已启用。
 
 ### 日常调用
 
@@ -41,14 +48,12 @@
 
 ## 视频演示
 
-<a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4">
-  <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-comment-analysis.jpg">
-    <img src="docs/media/workbuddy-comment-analysis.gif" alt="WorkBuddy 搜杭州滨江周末放松，从三篇作品里选读银杏林笔记，导出评论并逐行引用原话" width="960">
-  </picture>
-</a>
+**案例：用 WorkBuddy 调研「杭州滨江周末放松」。** 这段实录选用 WorkBuddy 展示一次完整操作。换用其他具备本机执行能力的 Agent，也可以按「搜作品 → 选一篇读评论 → 导出 → 引用原话分析」的顺序操作。
 
-**[下载 71 秒完整实录（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4)**
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-comment-analysis.jpg">
+  <img src="docs/media/workbuddy-comment-analysis.gif" alt="操作案例：在 WorkBuddy 搜索杭州滨江周末放松，选读银杏林笔记，导出评论并引用原话分析" width="960">
+</picture>
 
 1. **在 WorkBuddy 搜作品。** 输入「杭州滨江周末放松」，点击发送。打开 WorkBuddy 返回的工作台链接，可以看到同一条搜索任务完成并列出 3 篇作品。
 2. **选一篇读评论。** 从这 3 篇里选第 2 篇银杏林笔记。读取上限设为 10 条，页面实际读到 2 条，工作台标为「部分完成」。
@@ -61,8 +66,6 @@
 | --- | --- |
 | 门店想找周末到店的潜在客户 | 搜「杭州滨江周末放松」10 篇。我选一篇后，读评论和可见回复，把问地址、预算或预约方式的原话挑出来，附上原帖链接。 |
 | 品牌想了解购买顾虑 | 搜「纯钛电饭煲 真实评价」。我选一篇后，把实际使用反馈、购买前提问分开整理。信息不足时保留原话，标为待判断。 |
-
-搜索和读取由 Chrome 插件执行，分析与目标匹配交给你使用的 AI。**豆包、WorkBuddy、Kimi、Codex** 等工具可以分析导出的 CSV 或 JSONL。要让 Agent 直接发起本机任务，所用客户端还需能执行本机命令、读取本地文件；纯聊天客户端可以手动上传导出文件。
 
 ## 安装和导出
 
@@ -77,7 +80,7 @@
 
 免费版适合完成一次调研。需要把多篇帖子的评论汇成客户档案、按意向筛选、拟评论和私信、记录对方回应和下次到店跟进时，可以看专业版。
 
-**[下载专业版 25 秒演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/raw/refs/heads/main/web/media/radar-tour.mp4)** · [在已启动的社区工作台播放](http://127.0.0.1:8795/#pro)
+[在已启动的社区工作台观看专业版跟进案例](http://127.0.0.1:8795/#pro)
 
 | 更多平台获客 | GoodPace 接棒 · 企业数字员工平台 |
 | :--- | :--- |
