@@ -6,14 +6,14 @@
 
 ## 视频演示
 
-<a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4">
+<a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/free-tour.jpg">
-    <img src="docs/media/free-tour.gif" alt="免费版操作演示：在 Agent 输入关键词并发送，切到同一搜索任务看进度，选一篇读评论，再导出" width="960">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-search.jpg">
+    <img src="docs/media/workbuddy-search.gif" alt="WorkBuddy 实录：输入杭州滨江周末放松，点击发送，查看任务号，再切到工作台等三篇作品出现" width="960">
   </picture>
 </a>
 
-**[播放或下载免费版演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4)**。先在 Agent 里输入「帮我搜杭州滨江周末放松，找 3 篇作品」，发送后获得搜索任务号。接着打开工作台，看同一任务从等待执行到返回作品。选定第一篇，再读评论并保存 CSV、JSONL。开头按本次指令回放，工作台为实机画面，作品和评论使用虚构数据。
+**[播放或下载 WorkBuddy 实机演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4)**。在 WorkBuddy 输入「杭州滨江周末放松」并点击发送。WorkBuddy 返回任务号 `0dfe19d43e82beed` 和工作台链接。打开链接后，同一任务从「正在读取」变成「已完成」，列出 3 篇作品。视频剪短了等待时间。
 
 ## 给 Agent 一个调研目标
 
