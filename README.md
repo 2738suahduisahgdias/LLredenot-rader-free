@@ -1,22 +1,39 @@
-# 刘量 AI 获客雷达 · 社区版
+# 刘量RED获客Agent(免费版)
 
-在自己的 Agent 里搜小红书作品，选一篇读评论，把原文和原帖链接保存到本机。Chrome 插件使用你已登录的小红书网页，工作台显示每次任务的进度、结果和保存位置。
+某RED书公域转私域 Agent。告诉它你经营什么门店、关注哪个品牌、这次想找谁，它就能围绕目标搜帖子、读取可见评论及楼中楼回复。让你的 AI 根据原话判断哪些人值得跟进，再把结果和原帖链接保存在本机。
 
-**[下载完整安装包](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [安装指南](安装指南.md) · [注意事项](注意事项.md) · [给 Agent 的安装提示词](给Agent的安装提示词.txt)
+**[下载免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [观看视频演示](#视频演示) · [安装指南](安装指南.md) · [联系作者和了解专业版](#联系作者和了解专业版)
 
-## 开始使用
+## 视频演示
 
-1. 在装有桌面 Chrome 和 Python 3.10+ 的电脑上解压安装包，把文件夹放到准备长期使用的位置。
-2. macOS 双击「安装并启动.command」，或在安装目录执行 `python3 xhs.py start`，然后打开[本机工作台](http://127.0.0.1:8795/)。
-3. 在已登录小红书的 Chrome 个人资料里，加载安装目录内的 `extension`。从同一目录运行 `python3 xhs.py pair`，将配对码填入「刘量雷达 · Agent 调研助手」。
-4. 让本机 Agent 读取安装目录里的 [SKILL.md](SKILL.md)，然后告诉它你想调研什么。
+[![免费版演示封面，点击播放](docs/media/free-tour.jpg)](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4)
 
-> 搜「滨江周末放松」，列出 10 篇作品。等我选一篇后，读取可见评论，整理大家最关心的问题，并附上原话和原帖链接。
+**[播放或下载免费版演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4)**。用虚构的门店调研任务演示怎样查看搜索结果和评论，以及怎样将 CSV、JSONL 保存到安装目录。
 
-## 找到本次结果
+## 给 Agent 一个调研目标
 
-在工作台打开任务，点「保存 CSV 和 JSONL 到安装目录」，或让 Agent 执行 `python3 xhs.py export 任务ID`。搜索和评论分别保存在 **下载结果/作品搜索** 和 **下载结果/原帖评论**，每次任务有独立文件夹。页面只读到部分评论时，工作台会显示实际条数及停止原因。
+| 你想解决什么问题 | 可以这样说 |
+| --- | --- |
+| 门店想找周末到店的潜在客户 | 搜「杭州滨江周末放松」10 篇。我选一篇后，读评论和可见回复，把问地址、预算或预约方式的原话挑出来，附上原帖链接。 |
+| 品牌想了解购买顾虑 | 搜「纯钛电饭煲 真实评价」。我选一篇后，把实际使用反馈、购买前提问分开整理。信息不足时保留原话，标为待判断。 |
 
-## 持续跟进客户
+搜索和读取由 Chrome 插件执行，分析与目标匹配交给你使用的 AI。**豆包、WorkBuddy、Kimi、Codex** 等工具可以分析导出的 CSV 或 JSONL。要让 Agent 直接发起本机任务，所用客户端还需能执行本机命令、读取本地文件；纯聊天客户端可以手动上传导出文件。
 
-需要跨作品批量采集、整理客户档案、拟评论和私信、记录下次跟进时，可在本机工作台打开「专业版」查看演示和作者微信。商业使用请联系作者取得授权。
+## 安装和导出
+
+1. 下载完整 ZIP，解压到准备长期使用的目录。电脑需要桌面 Chrome 和 Python 3.10+。也可以把 ZIP 和[安装提示词](给Agent的安装提示词.txt)交给本机 Agent。
+2. macOS 双击「安装并启动.command」，或在安装目录执行 `python3 xhs.py start`，打开[本机工作台](http://127.0.0.1:8795/)。
+3. 在已登录小红书的 Chrome 个人资料里加载安装目录下的 `extension`，运行 `python3 xhs.py pair`，将本机配对码填入插件。让 Agent 读取 [SKILL.md](SKILL.md)，就可以发起第一次搜索。
+4. 打开任务，点「保存 CSV 和 JSONL 到安装目录」。搜索结果在 **下载结果/作品搜索/**，评论在 **下载结果/原帖评论/**，每项任务各有一个文件夹。实际读到的数量和停止原因可在任务详情查看。
+
+[完整安装指南](安装指南.md) · [注意事项](注意事项.md)
+
+## 联系作者和了解专业版
+
+免费版适合完成一次调研。需要把多篇帖子的评论汇成客户档案、按意向筛选、拟评论和私信、记录对方回应和下次到店跟进时，可以看专业版。
+
+**[观看专业版演示](web/media/radar-tour.mp4)** · [已安装？打开本机「专业版」功能介绍](http://127.0.0.1:8795/#pro)
+
+作者 **山鬼** · 微信 **`yiriqianlioO`**（末位是大写字母 O）。扫码或搜索微信号，备注「获客雷达专业版」，可咨询开通和商业使用授权。
+
+<img src="web/media/wechat.jpg" width="210" alt="山鬼的微信二维码">
