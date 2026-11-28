@@ -1,0 +1,6 @@
+data/
+__pycache__/
+._*
+.DS_Store
+
+下载结果/

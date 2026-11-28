@@ -1,0 +1,3 @@
+interface:
+  display_name: "小红书 Agent 研究工作台"
+  short_description: "在本机记录搜索任务，用配对的浏览器读取作品和可见评论，导出结果供 Agent 分析"
