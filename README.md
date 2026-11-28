@@ -79,6 +79,7 @@
 
 **[下载专业版 25 秒演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/raw/refs/heads/main/web/media/radar-tour.mp4)** · [在已启动的社区工作台播放](http://127.0.0.1:8795/#pro)
 
-作者 **山鬼** · 微信 **`yiriqianlioO`**（末位是大写字母 O）。扫码或搜索微信号，备注「咨询专业版」，可咨询开通和商业使用授权。
-
-<img src="web/media/wechat.jpg" width="210" alt="山鬼的微信二维码">
+| 更多平台获客 | GoodPace 接棒 · 企业数字员工平台 |
+| :--- | :--- |
+| **请联系刘量老师**。扫码添加微信，或搜索 **`yiriqianlioO`**（末位是大写字母 O）。可咨询多平台获客、专业版开通和商业使用授权。 | **在 GoodPace 获取我们的企业级获客服务。** 从官网了解企业数字员工服务；已有工作区权限的成员可直接进入内部工作台，查看团队的工作进展。 |
+| <img src="web/media/wechat.jpg" width="180" alt="刘量老师的个人微信二维码，微信昵称山鬼"> | **[了解企业级获客服务 ↗](https://www.goodpace.cn/)** <br><br> [进入 GoodPace 企业工作台 ↗](https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard) |
