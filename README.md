@@ -11,7 +11,7 @@
 把下面整段发给桌面版 WorkBuddy。已经安装的电脑也可以用它检查连接。
 
 ```text
-请帮我安装并启用「获客雷达」社区版 Skill（rednote-agent-workspace）。
+请帮我安装并启用「刘量RED获客Agent（免费版）」的 Skill（rednote-agent-workspace）。
 完整安装包：https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip
 
 先检查本机有没有社区工作台。有就复用原安装、数据和已配对的 Chrome 插件；首次安装就把完整包解压到长期使用的可写目录，按包内指南启动。把 rednote-agent-workspace 注册为 WorkBuddy 本地技能，确认技能目录中有 SKILL.md 和可调用的 xhs.py。已有安装时让它指向原安装的 xhs.py。请在「技能 → 已安装」确认技能已启用。需要我导入技能、加载 Chrome 插件或扫码时，告诉我具体点哪里。完成后给我工作台链接和连接状态，等我提供关键词再开始搜索。
@@ -24,7 +24,7 @@
 **① 新建对话，搜作品。**
 
 ```text
-用获客雷达搜杭州滨江周末放松，找3篇
+用刘量RED获客Agent搜杭州滨江周末放松，找3篇
 ```
 
 **② 在同一对话选作品，读评论。**
@@ -79,6 +79,6 @@
 
 **[下载专业版 25 秒演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/raw/refs/heads/main/web/media/radar-tour.mp4)** · [在已启动的社区工作台播放](http://127.0.0.1:8795/#pro)
 
-作者 **山鬼** · 微信 **`yiriqianlioO`**（末位是大写字母 O）。扫码或搜索微信号，备注「获客雷达专业版」，可咨询开通和商业使用授权。
+作者 **山鬼** · 微信 **`yiriqianlioO`**（末位是大写字母 O）。扫码或搜索微信号，备注「咨询专业版」，可咨询开通和商业使用授权。
 
 <img src="web/media/wechat.jpg" width="210" alt="山鬼的微信二维码">

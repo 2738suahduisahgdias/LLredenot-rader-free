@@ -46,7 +46,7 @@ async function connect(){
  }catch(e){modal('连接社区插件','<p>'+esc(e.message)+'</p>')}
 }
 function consult(){
- activeId='';modal('联系山鬼 · 咨询专业版','<p>微信扫码或搜索微信号，备注「获客雷达专业版」。可以一起看演示、确认适合的功能和开通方式。</p><img class="qr" src="/media/wechat.jpg" alt="山鬼的微信二维码"><p>微信号 <code>yiriqianlioO</code>（末位为大写 O）</p><button id="copy">复制微信号</button><span id="copied" role="status"></span>');
+ activeId='';modal('联系山鬼 · 咨询专业版','<p>微信扫码或搜索微信号，备注「咨询专业版」。可以一起看演示、确认适合的功能和开通方式。</p><img class="qr" src="/media/wechat.jpg" alt="山鬼的微信二维码"><p>微信号 <code>yiriqianlioO</code>（末位为大写 O）</p><button id="copy">复制微信号</button><span id="copied" role="status"></span>');
 }
 async function read(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('读取失败，请检查本地工作台是否运行。');return r.json()}
 const exportMessages=new Map();

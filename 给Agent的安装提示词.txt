@@ -4,4 +4,4 @@
 3. 引导我在已登录小红书的 Chrome 个人资料中加载安装目录内的 extension。首次连接时生成本机配对码，由我在插件弹窗输入；已有配对时直接检查在线状态。
 4. 告诉我工作台地址、插件目录、SKILL.md 路径和导出位置。后续搜索、读取选定作品的评论或导出都用这份安装的 xhs.py。导出后检查 CSV 和 JSONL 在「本次安装目录/下载结果」内并给我文件链接。保持专业版与社区版独立。真实搜索等我给出关键词后再执行。
 
-如果你是 WorkBuddy，将 rednote-agent-workspace 注册为本地技能。在「技能 → 已安装」确认已启用，技能目录内的 SKILL.md 和 xhs.py 应配套。Mac 已装工作台时，可在 ~/.workbuddy/skills/rednote-agent-workspace/ 放置本包的 SKILL.md，让同目录的 xhs.py 链接到原安装的脚本，沿用原数据和配对。新会话例句：「用获客雷达搜杭州滨江周末放松，找3篇」。
+如果你是 WorkBuddy，将 rednote-agent-workspace 注册为本地技能。在「技能 → 已安装」确认已启用，技能目录内的 SKILL.md 和 xhs.py 应配套。Mac 已装工作台时，可在 ~/.workbuddy/skills/rednote-agent-workspace/ 放置本包的 SKILL.md，让同目录的 xhs.py 链接到原安装的脚本，沿用原数据和配对。新会话例句：「用刘量RED获客Agent搜杭州滨江周末放松，找3篇」。
