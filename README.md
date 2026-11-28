@@ -6,11 +6,6 @@
 
 **[下载免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [看操作案例](#视频演示) · [安装指南](安装指南.md) · [联系作者和了解专业版](#联系作者和了解专业版)
 
-| 多平台获客系统&专业版 | 企业级获客系统 |
-| :--- | :--- |
-| **加我微信免费获取小红书账号起盘SOP**<br>刘量老师微信 **`yiriqianlioO`**（末位是大写字母 O） | **在 GoodPace 获取我们的企业级获客服务。** 从官网了解企业数字员工服务；已有工作区权限的成员可直接进入内部工作台，查看团队的工作进展。 |
-| <img src="web/media/wechat.jpg" width="180" alt="刘量老师的个人微信二维码，微信昵称山鬼"> | <a href="https://www.goodpace.cn/"><img src="web/media/goodpace-home.jpg" width="300" alt="GoodPace 官网首页"></a><br>**[了解企业级获客服务 ↗](https://www.goodpace.cn/)** <br><br> [进入 GoodPace 企业工作台 ↗](https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard) |
-
 ## 视频演示
 
 **案例：用 WorkBuddy 调研「杭州滨江周末放松」。** 这段实录选用 WorkBuddy 展示一次完整操作。换用其他具备本机执行能力的 Agent，也可以按「搜作品 → 选一篇读评论 → 导出 → 引用原话分析」的顺序操作。
@@ -88,3 +83,8 @@
 免费版适合完成一次调研。需要把多篇帖子的评论汇成客户档案、按意向筛选、拟评论和私信、记录对方回应和下次到店跟进时，可以看专业版。
 
 [在已启动的社区工作台观看专业版跟进案例](http://127.0.0.1:8795/#pro)
+
+| 多平台获客系统&专业版 | 企业级获客系统 |
+| :--- | :--- |
+| **加我微信免费获取小红书账号起盘SOP**<br>刘量老师微信 **`yiriqianlioO`**（末位是大写字母 O） | **在 GoodPace 获取我们的企业级获客服务。** 从官网了解企业数字员工服务；已有工作区权限的成员可直接进入内部工作台，查看团队的工作进展。 |
+| <img src="web/media/wechat.jpg" width="180" alt="刘量老师的个人微信二维码，微信昵称山鬼"> | <a href="https://www.goodpace.cn/"><img src="web/media/goodpace-home.jpg" width="300" alt="GoodPace 官网首页"></a><br>**[了解企业级获客服务 ↗](https://www.goodpace.cn/)** <br><br> [进入 GoodPace 企业工作台 ↗](https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard) |
