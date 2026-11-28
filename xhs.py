@@ -150,7 +150,8 @@ class Handler(BaseHTTPRequestHandler):
         path=urlsplit(self.path).path
         if path=="/health":return self.reply(200,{"app":"rednote-agent-workspace","data":str(DATA)})
         if path=="/api/setup":
-            return self.reply(200,{"skill":str(ROOT/"SKILL.md"),"extension":str(ROOT/"extension")})
+            skill_root = ROOT.parent if ROOT.name == "scripts" and (ROOT.parent / "SKILL.md").is_file() else ROOT
+            return self.reply(200,{"skill":str(skill_root/"SKILL.md"),"extension":str(ROOT/"extension")})
         if path.startswith("/api/"):
             with db() as c:
                 expire(c)
@@ -167,8 +168,10 @@ class Handler(BaseHTTPRequestHandler):
                     return self.reply(200,{"task":t,"rows":rows,"folder":str(result_folder(c,t))})
             return self.reply(404,{})
         name=path.lstrip("/") or "index.html"
-        if name not in {"index.html","app.js","style.css","media/wechat.jpg","media/radar-tour.mp4","media/03-draft.png"}:return self.reply(404,{})
+        if name not in {"index.html","app.js","style.css","media/wechat.jpg","media/goodpace-home.jpg","media/radar-tour.mp4","media/03-draft.png"}:return self.reply(404,{})
         f=ROOT/"web"/name
+        if name.startswith("media/") and not f.is_file():
+            f = ROOT / "web" / Path(name).name
         self.reply(200,f.read_bytes(),mimetypes.guess_type(f.name)[0] or "application/octet-stream")
     def do_POST(self):
         origin=self.headers.get("Origin","")

@@ -10,9 +10,9 @@ TITLE = "刘量RED获客Agent(免费版)"
 GUIDES = ("安装指南.md", "注意事项.md", "给Agent的安装提示词.txt")
 PLUGIN = tuple("extension/" + name for name in (
     "manifest.json", "broker.js", "read.js", "search-data.js", "popup.html", "popup.js"))
-PROGRAM = ("xhs.py", "SKILL.md", "agents/openai.yaml", "安装并启动.command",
+PROGRAM = ("LICENSE", "xhs.py", "SKILL.md", "agents/openai.yaml", "安装并启动.command",
            "web/index.html", "web/app.js", "web/style.css", "web/media/03-draft.png",
-           "web/media/wechat.jpg", "web/media/radar-tour.mp4")
+           "web/media/goodpace-home.jpg", "web/media/wechat.jpg", "web/media/radar-tour.mp4")
 ARCHIVE = TITLE + "-完整安装包.zip"
 
 
@@ -27,7 +27,7 @@ def publish(destination):
         with ZipFile(stage / ARCHIVE) as archive:
             if archive.testzip() is not None:
                 raise ValueError("安装包完整性检查失败")
-        for name in PLUGIN + GUIDES:
+        for name in PLUGIN + GUIDES + ("LICENSE",):
             path = stage / name
             path.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, path)

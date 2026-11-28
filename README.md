@@ -1,8 +1,29 @@
 # 刘量RED获客Agent(免费版)
 
+> 免费版软件采用 [Apache License 2.0](LICENSE)，个人、门店和代运营团队均可按许可免费商用。跨批次客户管理、持续跟进和团队服务由专业版提供。
+
 某RED书公域转私域 Agent。告诉它你经营什么门店、关注哪个品牌、这次想找谁，它就能围绕目标搜帖子、读取可见评论及楼中楼回复。让你的 AI 根据原话判断哪些人值得跟进，再把结果和原帖链接保存在本机。
 
 **[下载免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [看操作案例](#视频演示) · [安装指南](安装指南.md) · [联系作者和了解专业版](#联系作者和了解专业版)
+
+| 多平台获客系统&专业版 | 企业级获客系统 |
+| :--- | :--- |
+| **加我微信免费获取小红书账号起盘SOP**<br>刘量老师微信 **`yiriqianlioO`**（末位是大写字母 O） | **在 GoodPace 获取我们的企业级获客服务。** 从官网了解企业数字员工服务；已有工作区权限的成员可直接进入内部工作台，查看团队的工作进展。 |
+| <img src="web/media/wechat.jpg" width="180" alt="刘量老师的个人微信二维码，微信昵称山鬼"> | <a href="https://www.goodpace.cn/"><img src="web/media/goodpace-home.jpg" width="300" alt="GoodPace 官网首页"></a><br>**[了解企业级获客服务 ↗](https://www.goodpace.cn/)** <br><br> [进入 GoodPace 企业工作台 ↗](https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard) |
+
+## 视频演示
+
+**案例：用 WorkBuddy 调研「杭州滨江周末放松」。** 这段实录选用 WorkBuddy 展示一次完整操作。换用其他具备本机执行能力的 Agent，也可以按「搜作品 → 选一篇读评论 → 导出 → 引用原话分析」的顺序操作。
+
+<picture>
+  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-comment-analysis.jpg">
+  <img src="docs/media/workbuddy-comment-analysis.gif" alt="操作案例：在 WorkBuddy 搜索杭州滨江周末放松，选读银杏林笔记，导出评论并引用原话分析" width="960">
+</picture>
+
+1. **在 WorkBuddy 搜作品。** 输入「杭州滨江周末放松」，点击发送。打开 WorkBuddy 返回的工作台链接，可以看到同一条搜索任务完成并列出 3 篇作品。
+2. **选一篇读评论。** 从这 3 篇里选第 2 篇银杏林笔记。读取上限设为 10 条，页面实际读到 2 条，工作台标为「部分完成」。
+3. **导出到本机。** 在评论任务里点「保存 CSV 和 JSONL 到安装目录」，可以用表格查看 CSV，也可以把 JSONL 交给 Agent。
+4. **让 WorkBuddy 对着原话分析。** 它从本地 `results.jsonl` 读出第 1 行「好漂亮」和第 2 行「11.26实拍」。前者表达观感，后者提到拍摄日期。这两条都没有明确表达要去。
 
 ## 用你自己的 Agent
 
@@ -46,20 +67,6 @@
 把刚才读到的评论导出为 CSV 和 JSONL。打开导出的 JSONL，引用评论原话，区分哪些只是表达观感、哪些明确说想去。把本地文件链接给我。
 ```
 
-## 视频演示
-
-**案例：用 WorkBuddy 调研「杭州滨江周末放松」。** 这段实录选用 WorkBuddy 展示一次完整操作。换用其他具备本机执行能力的 Agent，也可以按「搜作品 → 选一篇读评论 → 导出 → 引用原话分析」的顺序操作。
-
-<picture>
-  <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-comment-analysis.jpg">
-  <img src="docs/media/workbuddy-comment-analysis.gif" alt="操作案例：在 WorkBuddy 搜索杭州滨江周末放松，选读银杏林笔记，导出评论并引用原话分析" width="960">
-</picture>
-
-1. **在 WorkBuddy 搜作品。** 输入「杭州滨江周末放松」，点击发送。打开 WorkBuddy 返回的工作台链接，可以看到同一条搜索任务完成并列出 3 篇作品。
-2. **选一篇读评论。** 从这 3 篇里选第 2 篇银杏林笔记。读取上限设为 10 条，页面实际读到 2 条，工作台标为「部分完成」。
-3. **导出到本机。** 在评论任务里点「保存 CSV 和 JSONL 到安装目录」，可以用表格查看 CSV，也可以把 JSONL 交给 Agent。
-4. **让 WorkBuddy 对着原话分析。** 它从本地 `results.jsonl` 读出第 1 行「好漂亮」和第 2 行「11.26实拍」。前者表达观感，后者提到拍摄日期。这两条都没有明确表达要去。
-
 ## 给 Agent 一个调研目标
 
 | 你想解决什么问题 | 可以这样说 |
@@ -81,8 +88,3 @@
 免费版适合完成一次调研。需要把多篇帖子的评论汇成客户档案、按意向筛选、拟评论和私信、记录对方回应和下次到店跟进时，可以看专业版。
 
 [在已启动的社区工作台观看专业版跟进案例](http://127.0.0.1:8795/#pro)
-
-| 更多平台获客 | GoodPace 接棒 · 企业数字员工平台 |
-| :--- | :--- |
-| **请联系刘量老师**。扫码添加微信，或搜索 **`yiriqianlioO`**（末位是大写字母 O）。可咨询多平台获客、专业版开通和商业使用授权。 | **在 GoodPace 获取我们的企业级获客服务。** 从官网了解企业数字员工服务；已有工作区权限的成员可直接进入内部工作台，查看团队的工作进展。 |
-| <img src="web/media/wechat.jpg" width="180" alt="刘量老师的个人微信二维码，微信昵称山鬼"> | **[了解企业级获客服务 ↗](https://www.goodpace.cn/)** <br><br> [进入 GoodPace 企业工作台 ↗](https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard) |
