@@ -8,12 +8,17 @@
 
 <a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4">
   <picture>
-    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-workbench.jpg">
-    <img src="docs/media/workbuddy-workbench.gif" alt="WorkBuddy 实录：输入杭州滨江周末放松，点击发送，沿着同一任务号在工作台看到三篇搜索结果" width="960">
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/workbuddy-comment-analysis.jpg">
+    <img src="docs/media/workbuddy-comment-analysis.gif" alt="WorkBuddy 搜杭州滨江周末放松，从三篇作品里选读银杏林笔记，导出评论并逐行引用原话" width="960">
   </picture>
 </a>
 
-**[播放或下载 WorkBuddy 实机演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4)**。在 WorkBuddy 输入「杭州滨江周末放松」并点击发送。WorkBuddy 返回任务号 `0dfe19d43e82beed` 和工作台链接。打开链接后，同一任务从「正在读取」变成「已完成」，列出 3 篇作品。视频剪短了等待时间。
+**[下载 71 秒完整实录（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4)**
+
+1. **在 WorkBuddy 搜作品。** 输入「杭州滨江周末放松」，点击发送。打开 WorkBuddy 返回的工作台链接，可以看到同一条搜索任务完成并列出 3 篇作品。
+2. **选一篇读评论。** 从这 3 篇里选第 2 篇银杏林笔记。读取上限设为 10 条，页面实际读到 2 条，工作台标为「部分完成」。
+3. **导出到本机。** 在评论任务里点「保存 CSV 和 JSONL 到安装目录」，可以用表格查看 CSV，也可以把 JSONL 交给 Agent。
+4. **让 WorkBuddy 对着原话分析。** 它从本地 `results.jsonl` 读出第 1 行「好漂亮」和第 2 行「11.26实拍」。前者表达观感，后者提到拍摄日期。这两条都没有明确表达要去。
 
 ## 给 Agent 一个调研目标
 
@@ -37,7 +42,7 @@
 
 免费版适合完成一次调研。需要把多篇帖子的评论汇成客户档案、按意向筛选、拟评论和私信、记录对方回应和下次到店跟进时，可以看专业版。
 
-**[观看专业版演示](web/media/radar-tour.mp4)** · [已安装？打开本机「专业版」功能介绍](http://127.0.0.1:8795/#pro)
+**[下载专业版 25 秒演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/raw/refs/heads/main/web/media/radar-tour.mp4)** · [在已启动的社区工作台播放](http://127.0.0.1:8795/#pro)
 
 作者 **山鬼** · 微信 **`yiriqianlioO`**（末位是大写字母 O）。扫码或搜索微信号，备注「获客雷达专业版」，可咨询开通和商业使用授权。
 
