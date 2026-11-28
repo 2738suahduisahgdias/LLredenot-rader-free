@@ -6,7 +6,12 @@
 
 ## 视频演示
 
-[![免费版演示封面，点击播放](docs/media/free-tour.jpg)](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4)
+<a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="docs/media/free-tour.jpg">
+    <img src="docs/media/free-tour.gif" alt="免费版操作演示：查看搜索结果、读取评论并导出到本机" width="960">
+  </picture>
+</a>
 
 **[播放或下载免费版演示（MP4）](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/free-tour.mp4)**。用虚构的门店调研任务演示怎样查看搜索结果和评论，以及怎样将 CSV、JSONL 保存到安装目录。
 
