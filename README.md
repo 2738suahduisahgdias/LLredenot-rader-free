@@ -4,6 +4,41 @@
 
 **[下载免费版](https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip)** · [观看视频演示](#视频演示) · [安装指南](安装指南.md) · [联系作者和了解专业版](#联系作者和了解专业版)
 
+## 复制到 WorkBuddy
+
+### 首次安装
+
+把下面整段发给桌面版 WorkBuddy。已经安装的电脑也可以用它检查连接。
+
+```text
+请帮我安装并启用「获客雷达」社区版 Skill（rednote-agent-workspace）。
+完整安装包：https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip
+
+先检查本机有没有社区工作台。有就复用原安装、数据和已配对的 Chrome 插件；首次安装就把完整包解压到长期使用的可写目录，按包内指南启动。把 rednote-agent-workspace 注册为 WorkBuddy 本地技能，确认技能目录中有 SKILL.md 和可调用的 xhs.py。已有安装时让它指向原安装的 xhs.py。请在「技能 → 已安装」确认技能已启用。需要我导入技能、加载 Chrome 插件或扫码时，告诉我具体点哪里。完成后给我工作台链接和连接状态，等我提供关键词再开始搜索。
+```
+
+首次导入自定义技能时，如果 WorkBuddy 提示需要手动操作，在「专家·技能·连接器 → 技能 → 添加技能 → 上传技能」选择准备好的技能包。安装后在「已安装」中确认技能已启用。
+
+### 日常调用
+
+**① 新建对话，搜作品。**
+
+```text
+用获客雷达搜杭州滨江周末放松，找3篇
+```
+
+**② 在同一对话选作品，读评论。**
+
+```text
+选刚才的第 2 篇，读最多 10 条评论，告诉我实际读到了几条。
+```
+
+**③ 导出文件，再按原话分析。**
+
+```text
+把刚才读到的评论导出为 CSV 和 JSONL。打开导出的 JSONL，引用评论原话，区分哪些只是表达观感、哪些明确说想去。把本地文件链接给我。
+```
+
 ## 视频演示
 
 <a href="https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/download/v0.1.1/workbuddy-search.mp4">
