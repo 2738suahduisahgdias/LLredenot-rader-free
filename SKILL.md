@@ -5,7 +5,7 @@ display_name_en: Liuliang RED Lead Research Agent (Free)
 description: 用户想在小红书搜笔记、读指定作品的评论或导出原话分析时调用。例如「用刘量RED获客Agent搜杭州滨江周末放松，找3篇」。
 description_zh: 按关键词查找小红书笔记，选一篇读取网页可见的评论。结果可导出到本地，由 WorkBuddy 引用评论原话和原帖链接分析用户需求。
 description_en: Search Xiaohongshu posts by keyword, read visible comments on a selected post, and export the results locally. WorkBuddy can use quotes and source links to analyze customer needs.
-version: "0.1.5"
+version: "0.1.6"
 license: Apache-2.0
 author: 山鬼
 examples_zh:
