@@ -172,6 +172,26 @@ class Handler(BaseHTTPRequestHandler):
         f=ROOT/"web"/name
         if name.startswith("media/") and not f.is_file():
             f = ROOT / "web" / Path(name).name
+        if name=="media/radar-tour.mp4":
+            # 支持浏览器拖动播放，仅处理这段演示片的单区间请求。
+            media=f.read_bytes()
+            total=len(media)
+            headers={"Accept-Ranges":"bytes"}
+            byte_range=re.fullmatch(r"bytes=([0-9]{0,16})-([0-9]{0,16})",self.headers.get("Range",""))
+            if not byte_range:
+                return self.reply(200,media,"video/mp4",headers)
+            start,end=byte_range.groups()
+            if start:
+                first=int(start)
+                last=min(int(end),total-1) if end else total-1
+            else:
+                first=max(0,total-int(end or 0))
+                last=total-1
+            if first>last:
+                headers["Content-Range"]=f"bytes */{total}"
+                return self.reply(416,b"","video/mp4",headers)
+            headers["Content-Range"]=f"bytes {first}-{last}/{total}"
+            return self.reply(206,media[first:last+1],"video/mp4",headers)
         self.reply(200,f.read_bytes(),mimetypes.guess_type(f.name)[0] or "application/octet-stream")
     def do_POST(self):
         origin=self.headers.get("Origin","")
