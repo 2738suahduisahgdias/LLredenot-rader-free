@@ -238,6 +238,8 @@ def main():
     for name in ('serve','start','pair'):sub.add_parser(name)
     s=sub.add_parser('search');s.add_argument('keyword');s.add_argument('--limit',type=int,default=20)
     s=sub.add_parser('comments');s.add_argument('--run',required=True);s.add_argument('--item',required=True,type=int);s.add_argument('--limit',type=int,default=30)
+    for name in ('search','comments'):
+        sub.choices[name].add_argument('--queue-offline', action='store_true', help='已配对的插件离线时仍保留排队任务')
     for name in ('status','export','cancel'):sub.add_parser(name).add_argument('id')
     a=cli.parse_args()
     if a.command=='serve':
@@ -257,6 +259,10 @@ def main():
                 row=rows[a.item-1];source=row['url'];query=row['title']
             else:query=a.keyword.strip()
             if not query:cli.error('请填写关键词')
+            if not setting(c,'token'):
+                cli.error('未配对，未创建任务。请先运行 python3 xhs.py pair 并在扩展中完成配对。')
+            if not a.queue_offline and time.time()-float(setting(c,'seen') or 0)>=90:
+                cli.error('已配对的插件离线，未创建任务。请打开已配对的 Chrome 个人资料，检查扩展是否已启用。需要离线排队可加 --queue-offline。')
             tid=secrets.token_hex(8);now=time.time()
             c.execute("INSERT INTO tasks(id,kind,query,target,source,state,created,updated) VALUES(?,?,?,?,?,'queued',?,?)",(tid,a.command,query,a.limit,source,now,now))
             result=task(c,tid)

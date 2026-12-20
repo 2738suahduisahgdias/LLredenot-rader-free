@@ -88,3 +88,7 @@
 | :--- | :--- |
 | **加我微信免费获取小红书账号起盘SOP**<br>刘量 Studio 咨询微信 **`liuyangfjnu`** | **在 GoodPace 获取我们的企业级获客服务。** 从官网了解企业数字员工服务；已有工作区权限的成员可直接进入内部工作台，查看团队的工作进展。 |
 | <img src="web/media/wechat.jpg" width="180" alt="刘量 Studio 咨询微信二维码"> | <a href="https://www.goodpace.cn/"><img src="web/media/goodpace-home.jpg" width="300" alt="GoodPace 官网首页"></a><br>**[了解企业级获客服务 ↗](https://www.goodpace.cn/)** <br><br> [进入 GoodPace 企业工作台 ↗](https://work.goodpace.cn/528bb4a4-4ec7-4948-8687-9104a23a031e/dashboard) |
+
+### 提交前的连接检查
+
+搜索和读取评论时，未配对或超过 90 秒没有收到插件请求会直接提示原因，不会创建任务。确认需要等插件上线后执行时，已配对的用户可以在命令末尾加 `--queue-offline`。插件在线只代表连接正常，小红书登录和验证仍需在原浏览器完成。
