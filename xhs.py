@@ -84,7 +84,7 @@ def export(c, tid):
 
 def allowed_url(value):
     u=urlsplit(value)
-    return u.scheme=="https" and u.hostname=="www.xiaohongshu.com" and bool(re.fullmatch(r"/(?:explore|search_result|discovery/item)/[a-f0-9]{24}/?",u.path))
+    return u.scheme=="https" and u.hostname=="www.xiaohongshu.com" and bool(re.fullmatch(r"/(?:explore|search_result(?:_ai)?|discovery/item)/[a-f0-9]{24}/?",u.path))
 
 def expire(c):
     # Preserve partial data when Chrome closes or the service worker disappears.
