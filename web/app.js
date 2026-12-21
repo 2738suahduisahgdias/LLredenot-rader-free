@@ -46,12 +46,12 @@ async function connect(){
  }catch(e){modal('连接社区插件','<p>'+esc(e.message)+'</p>')}
 }
 
-const llKey='ll.sandbox.red',llDemo=localStorage.getItem(llKey)!=='personal'
+const llKey='ll.sandbox.red',llDemo=false/*LL_EXAMPLE*/
 function llBar(reset,extra=''){
  const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
  b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
  b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
- b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ b.querySelector('#ll-mode').onclick=()=>{location.href='http://127.0.0.1:'+(Number(location.port)+(llDemo?-10000:10000))+'/'}
  if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
 }
 
@@ -169,7 +169,7 @@ document.addEventListener('click',async e=>{
  if(t.dataset.task){try{await detail(t.dataset.task)}catch(err){modal('读取任务失败','<p>'+esc(err.message)+'</p>')}}
  if(t.dataset.page){page+=Number(t.dataset.page);list()}
  if(t.dataset.feature!==undefined){activeId='';const [name,summary,...items]=features[Number(t.dataset.feature)];modal(name+' · 专业版','<p>'+summary+'</p><ul>'+items.map(x=>'<li>'+x+'</li>').join('')+'</ul>')}
- if(t.id==='connect')connect();
+ if(t.id==='connect'&&!llDemo)connect();
  if(t.id==='close')$('#dialog').close();
  if(t.id==='copy-prompt'){try{await navigator.clipboard.writeText($('#agent-prompt').textContent);$('#copied').textContent=' 已复制'}catch{$('#copied').textContent=' 请选中上方提示复制'}}
  if(t.id==='copy-wechat'){
@@ -357,7 +357,7 @@ if(location.hash!=='#pro'&&/^[a-f0-9]{16}$/.test(linkedTask||'')){
 
 ;;(()=>{
 const [id,steps,example]=["red", ["在 Chrome 加载 extension，登录小红书。", "运行 python3 xhs.py pair，在扩展中输入一次性配对码。", "选择行业和关键词，先采集少量公开笔记，再选择需要研究的评论。"], "查看调研批次，按命中词筛选并导出选集。"]
-const demo=localStorage.getItem('ll.sandbox.'+id)!=='personal'
+const demo=llDemo
 const key='ll.guide.v3.'+id+(demo?'.example':'.own')
 const root=document.getElementById('ll-seed')||document.body.prepend(document.createElement('section'))||document.body.firstChild
 const box=document.createElement('section')
@@ -387,3 +387,54 @@ draw()
 
 })()
 
+
+window.addEventListener('load',()=>{
+;(()=>{
+ const id='red'
+ const target=document.querySelector('#ll-seed')
+ if(!target||llDemo)return
+ const key='ll.personal.preferences.v1.'+id
+ const labels={brand:'品牌或门店名称',audience:'目标客户',voice:'内容风格',region:'服务区域',topic:'重点选题',competitor:'竞争品牌'}
+ const section=document.createElement('section')
+ target.after(section)
+ function add(type,title){const e=document.createElement(type);e.textContent=title;section.append(e);return e}
+ function action(title,fn){const b=add('button',title);b.type='button';b.onclick=fn}
+ const fields={}
+ add('strong','跨工作台共享配置 · 仅个人空间')
+ const status=add('p','只共享勾选字段。下载后在其他工作台导入同一份 JSON，请勿填写密码、密钥或客户联系方式。')
+ for(const [k,v] of Object.entries(labels)){
+  const check=add('input','');check.type='checkbox';check.setAttribute('aria-label','共享'+v)
+  const input=add('input','');input.placeholder=v;input.maxLength=120;input.setAttribute('aria-label',v)
+  fields[k]={check,input}
+ }
+ function apply(d){
+  for(const [k,f] of Object.entries(fields))f.input.value=typeof d[k]==='string'?d[k].slice(0,120):''
+ }
+ function collect(share=false){return Object.fromEntries(Object.entries(fields).filter(([,f])=>!share||f.check.checked).map(([k,f])=>[k,f.input.value.trim()]))}
+ apply(JSON.parse(localStorage.getItem(key)||'{}'))
+ function save(){localStorage.setItem(key,JSON.stringify(collect()));status.textContent='已保存到当前工作台。'}
+ action('保存本机配置',save)
+ action('导出选中字段',()=>{
+  const data=collect(true);if(!Object.keys(data).length){status.textContent='请先勾选允许共享的字段';return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:'ll.preferences.1',data})],{type:'application/json'}));a.download='刘量-共享配置.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+ })
+ const file=add('input','');file.type='file';file.accept='.json';file.setAttribute('aria-label','导入共享配置')
+ file.onchange=async()=>{try{
+  const f=file.files[0];if(!f||f.size>8192)throw Error()
+  const obj=JSON.parse(await f.text());if(obj.schema!=='ll.preferences.1')throw Error()
+  apply({...collect(),...obj.data});status.textContent='已填入配置，请核对后保存。'
+ }catch{status.textContent='请选择工作台导出的共享配置 JSON'}}
+ action('用于当前任务',()=>{
+  const d=collect(),desc=Object.keys(d).filter(k=>d[k]).map(k=>labels[k]+' · '+d[k]).join('\n')
+  const el=document.querySelector(({tw:'#topic',brand:'#brand',cutskills:'#brief',red:'#query',jx:'#q',edit:'#source',yx:'textarea'})[id]||'#ll-unused')
+  if(!el){status.textContent='进入对应编辑区后可手动复制以下内容。';const t=add('textarea',desc);t.select();return}
+  const val=id==='brand'?d.brand: ['tw','red','jx'].includes(id)?d.topic||d.brand:desc
+  if(!val)return
+  if(el.value&&id!=='cutskills'){status.textContent='当前输入框有内容，已保留原文。';return}
+  const setter=Object.getOwnPropertyDescriptor(Object.getPrototypeOf(el),'value')?.set
+  setter.call(el,(el.value?el.value+'\n':'')+val);el.dispatchEvent(new Event('input',{bubbles:true}));el.focus()
+ })
+ action('清除本机配置',()=>{localStorage.removeItem(key);apply({});status.textContent='已清除当前工作台配置。'})
+})()
+
+})

@@ -19,6 +19,32 @@ from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parent
 DATA = Path(os.environ.get("REDNOTE_DATA", ROOT / "data")).resolve()
+"""Additional loopback origin. Serves only packaged application assets. No business API."""
+from http.server import BaseHTTPRequestHandler,ThreadingHTTPServer
+from urllib.parse import urlsplit
+import threading,mimetypes
+def launch_example(port,root,index,assets):
+    class Static(BaseHTTPRequestHandler):
+        def log_message(self,*a):pass
+        def do_GET(self):
+            if self.headers.get('Host')!=f'127.0.0.1:{port+10000}':return self.send_error(403)
+            path=urlsplit(self.path).path.lstrip('/') or index
+            if path not in assets:return self.send_error(404)
+            p=root/path
+            if not p.is_file() or p.resolve()!=p:return self.send_error(404)
+            data=p.read_bytes()
+            if p.suffix in ('.html','.js'):
+                data=data.replace(b'false/*LL_EXAMPLE*/',b'true/*LL_EXAMPLE*/')
+            self.send_response(200)
+            self.send_header('Content-Type',mimetypes.guess_type(path)[0] or 'application/octet-stream')
+            self.send_header('Content-Length',str(len(data)))
+            self.send_header('Cache-Control','no-store')
+            self.send_header('Content-Security-Policy',"default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; media-src 'self' blob:; img-src 'self' blob: data:; frame-ancestors 'none'; form-action 'none'; base-uri 'none'")
+            self.end_headers();self.wfile.write(data)
+    server=ThreadingHTTPServer(('127.0.0.1',port+10000),Static)
+    threading.Thread(target=server.serve_forever,daemon=True).start()
+    print('演示空间 http://127.0.0.1:'+str(port+10000)+'/',flush=True)
+
 PORT = int(os.environ.get("REDNOTE_PORT", "8795"))
 BASE = f"http://127.0.0.1:{PORT}"
 FIELDS = ("id", "title", "author", "text", "likes", "url")
@@ -243,6 +269,7 @@ def main():
     for name in ('status','export','cancel'):sub.add_parser(name).add_argument('id')
     a=cli.parse_args()
     if a.command=='serve':
+        launch_example(PORT,ROOT/'web','index.html',['style.css', 'app.js', 'index.html', 'media/fx0.mp4', 'media/fx1.mp4', 'media/fx2.mp4', 'media/fx3.mp4', 'media/fx4.mp4', 'media/fx5.mp4', 'media/fx6.mp4', 'media/fx7.mp4'])
         db().close();ThreadingHTTPServer(('127.0.0.1',PORT),Handler).serve_forever();return
     ensure()
     with db() as c:
