@@ -45,10 +45,50 @@ async function connect(){
   modal('连接社区插件','<p>'+ (online?'插件在线':paired?'已配对，等待 Chrome 上线':'尚未配对') +'</p><ol><li>把下面的提示交给本机 Agent。</li><li>在 Chrome 扩展管理页开启开发者模式，点「加载已解压的扩展程序」，选择下面的目录。</li><li>将 Agent 给出的一次性配对码粘贴到插件弹窗，并在同一浏览器资料中登录小红书。</li></ol><p>插件目录<br><code>'+esc(setup.extension)+'</code></p><p>给 Agent 的提示</p><p id="agent-prompt" class="sample">请读取 '+esc(setup.skill)+'，首次使用时运行配对命令。我提出小红书调研任务时，用这个 Skill 执行并返回任务链接和结果。</p><button id="copy-prompt">复制 Agent 提示</button><span role="status" id="copied"></span>');
  }catch(e){modal('连接社区插件','<p>'+esc(e.message)+'</p>')}
 }
-async function read(url){const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('读取失败，请检查本地工作台是否运行。');return r.json()}
+
+const llKey='ll.sandbox.red',llDemo=localStorage.getItem(llKey)!=='personal'
+function llBar(reset,extra=''){
+ const b=document.getElementById('ll-seed')||document.body.insertBefore(document.createElement('div'),document.body.firstChild)
+ b.style.cssText='padding:10px;display:flex;gap:9px;flex-wrap:wrap;align-items:center;font:14px system-ui;position:relative;z-index:5;flex:none;grid-column:1/-1'
+ b.innerHTML=(llDemo?'脱敏演示 · 修改仅保存在本机 <button type="button" id="ll-reset">恢复演示数据</button>':'个人空间')+'<button type="button" id="ll-mode">'+(llDemo?'使用我的数据':'体验演示数据')+'</button>'+(llDemo?extra:'')
+ b.querySelector('#ll-mode').onclick=()=>{localStorage.setItem(llKey,llDemo?'personal':'demo');location.reload()}
+ if(llDemo)b.querySelector('#ll-reset').onclick=async e=>{try{await reset();location.reload()}catch(err){e.target.textContent='恢复失败 · 重试'}}
+}
+
+const llTasks=[{"task": {"id": "sample0", "kind": "comments", "query": "医 · 脱敏批次 1", "created": 1796195040, "state": "partial", "count": 7, "target": 8}, "rows": [{"title": "评论1 · 已隐藏原文"}, {"title": "评论2 · 怎么"}, {"title": "评论3 · 已隐藏原文"}, {"title": "评论4 · 医生"}, {"title": "评论5 · 预约 / 哪里"}, {"title": "评论6 · 医生"}, {"title": "评论7 · 挂号"}]}, {"task": {"id": "sample1", "kind": "search", "query": "医 · 脱敏批次 2", "created": 1796194440, "state": "done", "count": 3, "target": 3}, "rows": [{"title": "笔记1 · 中医馆 / 中医 / 医馆"}, {"title": "笔记2 · 已隐藏原文"}, {"title": "笔记3 · 已隐藏原文"}]}, {"task": {"id": "sample2", "kind": "search", "query": "医 · 脱敏批次 3", "created": 1796194440, "state": "done", "count": 5, "target": 5}, "rows": [{"title": "笔记1 · 中医馆 / 中医 / 医馆"}, {"title": "笔记2 · 中医馆 / 中医 / 医馆"}, {"title": "笔记3 · 中医馆 / 中医 / 医馆"}, {"title": "笔记4 · 义诊"}, {"title": "笔记5 · 中医馆 / 中医 / 医馆"}]}, {"task": {"id": "sample3", "kind": "search", "query": "医 · 脱敏批次 4", "created": 1796193900, "state": "done", "count": 8, "target": 8}, "rows": [{"title": "笔记1 · 已隐藏原文"}, {"title": "笔记2 · 已隐藏原文"}, {"title": "笔记3 · 已隐藏原文"}, {"title": "笔记4 · 已隐藏原文"}, {"title": "笔记5 · 中医馆 / 中医 / 医馆"}, {"title": "笔记6 · 已隐藏原文"}, {"title": "笔记7 · 中医馆 / 中医 / 医馆"}, {"title": "笔记8 · 已隐藏原文"}]}]
+llBar(()=>localStorage.removeItem(llKey+'.picks'))
+async function read(url){
+ if(llDemo&&url==='/api/tasks')return {tasks:llTasks.map(t=>t.task),paired:false,online:false}
+ if(llDemo&&url.startsWith('/api/tasks/'))return llTasks.find(t=>url.endsWith('/'+t.task.id))
+const r=await fetch(url,{cache:'no-store'});if(!r.ok)throw Error('读取失败，请检查本地工作台是否运行。');return r.json()}
 const exportMessages=new Map();
 async function detail(id){
  activeId=id;const {task:t,rows,folder}=await read('/api/tasks/'+id);if(activeId!==id)return;
+
+ if(llDemo){
+  const box=document.getElementById('ll-results')||document.createElement('section')
+  box.id='ll-results';panel.append(box)
+  const selected=new Set(JSON.parse(localStorage.getItem(llKey+'.picks')||'[]'))
+  box.innerHTML='<h3>'+esc(t.query)+' · 原文只保留命中词</h3><input placeholder="筛选关键词"><button>导出已选记录</button><div></div>'
+  const q=box.querySelector('input')
+  function drawRows(){
+   const target=box.querySelector('div');target.replaceChildren()
+   rows.forEach((r,i)=>{
+    if(!r.title.includes(q.value.trim()))return
+    const b=document.createElement('button'),key=id+'/'+i
+    b.textContent=(selected.has(key)?'✓ ':'＋ ')+r.title
+    b.onclick=()=>{selected.has(key)?selected.delete(key):selected.add(key);localStorage.setItem(llKey+'.picks',JSON.stringify([...selected]));drawRows()}
+    target.append(b)
+   })
+  }
+  q.oninput=drawRows;drawRows()
+  box.querySelector('button').onclick=()=>{
+   const a=document.createElement('a')
+   a.href=URL.createObjectURL(new Blob([JSON.stringify(llTasks.map(x=>({...x,rows:x.rows.filter((r,i)=>selected.has(x.task.id+'/'+i))}))) ]))
+   a.download='调研选集.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+  }
+  return
+ }
  const old=$('#dialog').scrollTop;
  modal(t.query,'<p>'+kind(t)+' · '+time(t.created)+'　'+stateBadge(t)+'</p><p>已读 '+t.count+' 条，目标 '+t.target+' 条。'+esc(t.reason||((t.state==='queued'&&!online)?'等待插件连接并领取任务。':''))+'</p><p>任务编号 <code>'+esc(t.id)+'</code></p>'+(rows.length?'<p>保存位置<br><code style="overflow-wrap:anywhere">'+esc(folder)+'</code></p><div class="actions"><button data-export="'+esc(id)+'">保存 CSV 和 JSONL 到安装目录</button></div><p role="status" id="export-status">'+esc(exportMessages.get(id)||'')+'</p><h3>结果预览</h3>'+rows.slice(0,20).map((r,i)=>'<div class="hit"><strong>'+esc(i+1)+'. '+esc(r.title||r.text||'原帖')+'</strong><p>'+esc(r.author||'作者未展示')+' · <a href="'+esc(r.url)+'" target="_blank" rel="noopener noreferrer">打开原帖</a></p></div>').join('')+(rows.length>20?'<p>预览前 20 条，下载文件包含当前全部结果。</p>':''):'<p>有结果后即可预览和下载。</p>'));
  $('#dialog').scrollTop=old;
@@ -145,7 +185,7 @@ document.addEventListener('click',async e=>{
 $('#dialog').addEventListener('close',()=>{activeId=''});
 $('#dialog').addEventListener('click',e=>{if(e.target===$('#dialog')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)e.target.close()}});
 addEventListener('hashchange',route);route();list();
-(async function poll(){await refresh();setTimeout(poll,3000)})();
+(async function poll(){await refresh();if(llDemo)await detail('sample0');else setTimeout(poll,3000)})();
 
 const linkedTask=new URLSearchParams(location.search).get('task');
 if(location.hash!=='#pro'&&/^[a-f0-9]{16}$/.test(linkedTask||'')){
