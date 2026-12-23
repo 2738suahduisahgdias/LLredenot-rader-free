@@ -6,7 +6,7 @@ import argparse
 import shutil
 
 ROOT = Path(__file__).resolve().parent
-TITLE = "刘量RED获客Agent(免费版)"
+TITLE = "刘量 · AI 市场调研工作台（免费版）"
 GUIDES = ("安装指南.md", "注意事项.md", "给Agent的安装提示词.txt")
 PLUGIN = tuple("extension/" + name for name in (
     "manifest.json", "broker.js", "read.js", "search-data.js", "popup.html", "popup.js"))

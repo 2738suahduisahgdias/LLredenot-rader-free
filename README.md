@@ -1,4 +1,4 @@
-# 刘量RED获客Agent(免费版)
+# 刘量 · AI 市场调研工作台（免费版）
 
 [下载后打开 examples/index.html，离线查看脱敏实测记录](examples/index.html)
 
@@ -37,7 +37,7 @@
 把下面整段发给能在这台电脑执行命令的 Agent。已经安装过的电脑也可以用它检查连接。
 
 ```text
-请帮我安装并启用「刘量RED获客Agent（免费版）」的 Skill（rednote-agent-workspace）。
+请帮我安装并启用「刘量 · AI 市场调研工作台（免费版）」的 Skill（rednote-agent-workspace）。
 完整安装包：https://github.com/2738suahduisahgdias/LLredenot-rader-free/releases/latest/download/LLredenot-rader-free.zip
 
 先检查本机有没有社区工作台。有就复用原安装、数据和已配对的 Chrome 插件；首次安装就把完整包解压到长期使用的可写目录，按包内指南启动。读取安装目录的 SKILL.md，确认能运行 xhs.py。若当前客户端支持注册本地 Skill，就把 rednote-agent-workspace 注册并指向本次安装；否则按 SKILL.md 调用本机命令。需要我导入技能、加载 Chrome 插件或扫码时，告诉我具体点哪里。完成后给我工作台链接和连接状态，等我提供关键词再开始搜索。

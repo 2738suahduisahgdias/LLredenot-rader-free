@@ -1,1 +1,22 @@
-{"manifest_version":3,"name":"刘量RED获客Agent(免费版)","version":"0.1.1","description":"连接本机任务记录，读取 Agent 指定的搜索结果和作品评论。","permissions":["storage","alarms","scripting"],"host_permissions":["http://127.0.0.1/*","https://www.xiaohongshu.com/*"],"action":{"default_popup":"popup.html"},"background":{"service_worker":"broker.js"}}
+{
+  "manifest_version": 3,
+  "name": "刘量 · AI 市场调研插件",
+  "version": "0.1.1",
+  "description": "连接本机任务记录，读取 Agent 指定的搜索结果和作品评论。",
+  "permissions": [
+    "storage",
+    "alarms",
+    "scripting"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*",
+    "https://www.xiaohongshu.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "刘量 · AI 市场调研插件"
+  },
+  "background": {
+    "service_worker": "broker.js"
+  }
+}

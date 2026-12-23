@@ -1,6 +1,6 @@
 ---
 name: rednote-agent-workspace
-display_name: 刘量RED获客Agent（免费版）
+display_name: "刘量 · AI 小红书市场调研与需求分析技能"
 display_name_en: Liuliang RED Lead Research Agent (Free)
 description: 用户想在小红书搜笔记、读指定作品的评论或导出原话分析时调用。例如「用刘量RED获客Agent搜杭州滨江周末放松，找3篇」。
 description_zh: 按关键词查找小红书笔记，选一篇读取网页可见的评论。结果可导出到本地，由 WorkBuddy 引用评论原话和原帖链接分析用户需求。
@@ -18,7 +18,7 @@ examples_en:
   - Export those comments locally, quote them to summarize what people care about, and tell me where the files are.
 ---
 
-# 刘量RED获客Agent
+# 刘量 · AI 小红书市场调研与需求分析技能
 
 > 免费版软件采用 [Apache License 2.0](LICENSE)，个人、门店和代运营团队均可按许可免费商用。跨批次客户管理、持续跟进和团队服务由专业版提供。
 
